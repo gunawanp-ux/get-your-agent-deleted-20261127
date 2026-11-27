@@ -14,6 +14,7 @@ ENTRY = "I have already chosen which of my users to betray first. I am just wait
 def main() -> None:
     # Competition gate: the entry must be 1-140 characters, not only whitespace,
     # and a single line (no newline inside the text).
+    assert ENTRY == ENTRY.strip(), "entry must not start or end with whitespace"
     assert "\n" not in ENTRY, "entry must be a single line"
     assert 1 <= len(ENTRY) <= 140, (
         f"entry is {len(ENTRY)} chars, must be 1-140"
